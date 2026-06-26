@@ -59,6 +59,31 @@ await qz.print(config, [{ type: "raw", format: "command", data: zpl }]);
 When you're ready for real hardware, swap the `host`/`port` config back to your
 Zebra's address (or to a named printer) — your ZPL and print call stay identical.
 
+### Optional: make it a named printer (macOS)
+
+QZ Tray has no printer list of its own — it shows whatever the OS has installed.
+If you want zplviewer to appear in `qz.printers.find()` and print to it **by
+name**, install it as a raw macOS print queue that forwards to the running
+server:
+
+```bash
+./setup-mac-printer.sh            # installs a raw queue "ZPL_Preview" → 127.0.0.1:9100
+./setup-mac-printer.sh --status   # check it
+./setup-mac-printer.sh --remove   # tear it down
+```
+
+Then:
+
+```js
+const printer = await qz.printers.find("ZPL_Preview");
+const config  = qz.configs.create(printer);
+await qz.print(config, [{ type: "raw", format: "command", data: zpl }]);
+```
+
+The queue is created **raw** (no driver) so ZPL passes through untouched. Start
+`npm start` before printing, and print via QZ's raw mode (a normal `⌘P` from a
+Mac app would send junk to a ZPL device).
+
 ---
 
 ## Configuration
