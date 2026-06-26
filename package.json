@@ -1,0 +1,16 @@
+{
+  "name": "zplviewer",
+  "version": "1.0.0",
+  "description": "A virtual ZPL printer that QZ Tray prints to like a real Zebra device, then renders each label to an image and pops it open for preview.",
+  "type": "module",
+  "bin": {
+    "zplviewer": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
